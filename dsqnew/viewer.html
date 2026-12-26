@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蓝图预览器</title>
+<script>(function(){var a=matchMedia("(prefers-color-scheme: dark)"),t=function(){var e=null;try{e=localStorage.getItem("dsq-theme")}catch(n){}document.documentElement.setAttribute("data-theme",e==="light"||e==="dark"?e:a.matches?"dark":"light"),dispatchEvent(new Event("themechange"))};window.dsphcTheme=function(e){try{localStorage.setItem("dsq-theme",e)}catch(n){}t()},addEventListener("storage",function(e){e.key==="dsq-theme"&&t()}),a.addEventListener("change",t),t()})();</script>
+<script>(function(){var t=new Date;(t.getMonth()===11||t.getMonth()===0&&t.getDate()===1||/[?&]xmas\b/.test(location.search))&&document.documentElement.setAttribute("data-xmas","on")})();</script>
+<link rel="expect" href="#nx-tabs" blocking="render">
+<script>(function(){var r=document.documentElement,n=null,a=function(){r.classList.remove("vt-nav"),n&&n.remove(),n=null;for(var t=document.querySelectorAll(".nx-tab.going"),e=0;e<t.length;e++)t[e].classList.remove("going")},i=function(t){var e=t.viewTransition;if(e){e.ready.catch(function(){}),a();var s=document.querySelector("#nx-tabs .nx-tab.on");s&&(r.classList.add("vt-nav"),n=document.createElement("i"),n.className="nx-ink",n.setAttribute("aria-hidden","true"),s.appendChild(n),e.finished.then(a,a))}};addEventListener("pageswap",i),addEventListener("pagereveal",i),addEventListener("pageshow",function(t){t.persisted&&a()}),document.addEventListener("click",function(t){var e=t.target.closest&&t.target.closest("#nx-tabs .nx-tab[href]");!e||e.target||t.defaultPrevented||e.classList.contains("on")||t.button!==0||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(e.classList.add("going"),setTimeout(function(){e.classList.remove("going")},15e3))})})();</script>
+<link rel="stylesheet" href="a/ui-RXADIBAK.css">
+<link rel="stylesheet" href="a/viewer-page-YVCVS6LP.css">
+<link rel="icon" href="../favicon.ico">
+</head>
+<body class="nx nx-long nx-blueprint vw-empty">
+<header class="nx-top"><div class="nx-top-in">
+<div class="nx-top-l"><a class="nx-brand bl" href="index.html"><img class="nx-logo" src="../favicon.ico" width="22" height="22" alt=""><i class="xm xm-logohat" aria-hidden="true"></i>戴森球计划量产量化计算器</a></div>
+<nav class="nx-tabs" id="nx-tabs" aria-label="工具"><a class="nx-tab bl" href="index.html">量产计算器</a><a class="nx-tab bl" href="generator.html">蓝图生成器</a><a class="nx-tab on bl" href="viewer.html" aria-current="page">蓝图预览器</a><a class="nx-tab bl" href="https://dspbp.com/seed/" target="_blank" rel="noopener" title="在 dspbp.com 打开">种子查找器</a><a class="nx-tab bl" href="https://dspbp.com/tips/" target="_blank" rel="noopener" title="在 dspbp.com 打开">游戏资料</a></nav>
+<div class="nx-top-r"><a class="nx-old" href="../" data-act="old" title="切换原版"><svg class="nx-gift" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="b" d="M2 8H14V15H2Z"/><path class="l" d="M1 5H15V8H1Z"/><path class="t" d="M7 5H9V15H7Z"/><path class="k" d="M8 4.500C7.500 2.200 6.200 1 4.800 1C3.300 1 2.900 2.500 3.900 3.500C4.800 4.300 6.400 4.500 8 4.500C9.600 4.500 11.200 4.300 12.100 3.500C13.100 2.500 12.700 1 11.200 1C9.800 1 8.500 2.200 8 4.500Z"/></svg><span class="bl">切换原版</span></a><a href="https://github.com/122474363/DSQ" target="_blank" rel="noopener"><span class="bl">源代码</span></a><button type="button" data-act="share"><span class="bl">分享</span></button><button class="nx-more" type="button" data-act="top-more" aria-haspopup="menu"><span class="bl">更多</span></button></div>
+</div></header>
+<main class="nx-shell">
+<aside class="nx-side nx-left">
+<div class="nx-scroll vw-left">
+<div class="vw-slot" data-slot="out"></div>
+<header class="nx-head"><h2 class="bl">这张蓝图</h2></header>
+<div class="vw-slot" data-slot="info"><ul class="nx-rows"><li class="nx-row nx-kv"><span class="bl">名字</span><span class="nx-kv-v bl">—</span></li><li class="nx-row nx-kv"><span class="bl">游戏版本</span><span class="nx-kv-v bl">—</span></li><li class="nx-row nx-kv"><span class="bl">长度</span><span class="nx-kv-v bl">—</span></li></ul></div>
+<div class="nx-fill"></div>
+<header class="nx-head"><h2 class="bl">蓝图字符串</h2><button class="nx-note" type="button" data-act="clear"><span class="bl">清空</span></button></header>
+<div class="nx-bpbox"><div class="nx-bpframe"><textarea class="nx-bp" spellcheck="false" autocomplete="off" aria-label="蓝图字符串" placeholder="把蓝图字符串贴在这里"></textarea></div></div>
+</div>
+<button class="nx-paste" type="button" data-act="paste"><span class="nx-paste-t bl">贴一张新的</span><span class="nx-paste-s bl">点这里，再<span class="vw-dk">按 Ctrl+V</span><span class="vw-pk">粘贴</span></span></button>
+<input class="vw-file" type="file" accept=".txt,text/plain" hidden>
+</aside>
+<section class="nx-mid">
+<div class="vw-slot" data-slot="stats"><div class="vw-none"><div class="nx-stats short"><div class="nx-stat"><span class="nx-stat-k bl">尺寸</span><div class="nx-stat-t bl">—</div></div><div class="nx-stat"><span class="nx-stat-k bl">工作用电</span><div class="nx-stat-t bl">—</div></div><div class="nx-stat"><span class="nx-stat-k bl">传送带</span><div class="nx-stat-t bl">—</div></div><div class="nx-stat"><span class="nx-stat-k bl">检查</span><div class="nx-stat-t bl">—</div></div></div></div></div>
+<div class="nx-canvas vw-canvas" data-state="empty">
+<div class="vw-starbox" aria-hidden="true"></div>
+<div class="vw-cam" tabindex="0" aria-label="蓝图平面图：拖动平移，滚轮缩放"></div>
+<svg class="vw-over" aria-hidden="true"></svg>
+<svg class="vw-lensbox nx-sheet" aria-hidden="true"></svg>
+<div class="vw-lay" aria-live="polite"></div>
+<p class="nx-hint bl"><span class="vw-mouse">点建筑看进出料，点层号看单层</span><span class="vw-keys"><b class="vw-key-name"></b><span id="vw-key-help">方向键移图，Shift ＋ 方向键选建筑，回车看进出料</span></span></p>
+<p class="vw-back bl">Esc 返回建筑</p>
+<div class="vw-slot" data-slot="msg"><div class="vw-msg" role="status"><p class="vw-msg-t"><span class="vw-dk">把蓝图字符串贴到左下角</span><span class="vw-pk">把蓝图字符串贴到下面</span></p><button class="vw-try" type="button" data-act="example">先看一张示例</button></div></div>
+<p class="vw-tip" role="tooltip" hidden></p>
+</div>
+<div class="vw-slot" data-slot="bar"><div class="nx-cbar off" inert>
+<div class="nx-ctabs" role="tablist" aria-label="看哪一层"><button type="button" role="tab" class="on" aria-selected="true" data-act="floor" data-v="all"><span class="bl">总览</span></button></div>
+
+<div class="nx-zoom"><button type="button" data-act="fit"><span class="bl">全图</span></button><button class="nx-zg" type="button" data-act="zoom-out" aria-label="缩小"><svg class="nx-g nx-pmg" width="13" height="13" viewBox="-1 -1 13 13" aria-hidden="true"><path d="M0 5.5h11"/></svg></button><span class="nx-zoom-v num bl">100%</span><button class="nx-zg" type="button" data-act="zoom-in" aria-label="放大"><svg class="nx-g nx-pmg" width="13" height="13" viewBox="-1 -1 13 13" aria-hidden="true"><path d="M0 5.5h11M5.5 0v11"/></svg></button><button class="nx-cimg" type="button" data-act="copy-image"><span class="bl">复制图片</span></button><button type="button" data-act="big"><span class="bl">大图</span></button></div>
+</div></div>
+</section>
+<aside class="nx-side nx-right">
+<div class="vw-slot" data-slot="hot"><button class="nx-hot" type="button" data-act="copy" disabled><span class="nx-hot-t bl">复制蓝图</span><svg class="nx-g nx-go nx-copy" width="24" height="24" viewBox="-1 -1 24 24" aria-hidden="true"><path d="M6 6h16v16h-16z"/><path d="M1 17h-1v-17h17v1"/></svg></button></div>
+<div class="nx-scroll vw-side" hidden></div>
+<div class="nx-scroll vw-rmain">
+<div class="vw-slot" data-slot="lines"></div>
+<div class="nx-gap"></div>
+<header class="nx-head"><h2 class="bl">要送进来的原料</h2></header>
+<div class="vw-slot" data-slot="raw"></div>
+<div class="nx-gap"></div>
+<div class="vw-slot" data-slot="techhead"><header class="nx-head"><h2 class="bl">科技选项</h2></header></div>
+<div class="vw-slot" data-slot="tech"></div>
+<div class="nx-gap"></div>
+<div class="vw-slot" data-slot="checkhead"><header class="nx-head"><h2 class="bl">检查</h2></header></div>
+<div class="vw-slot" data-slot="checks"></div>
+</div>
+</aside>
+</main>
+
+<link rel="modulepreload" href="a/c-NP7XCAS6.js">
+<link rel="modulepreload" href="a/c-JT7PBRR3.js">
+<link rel="modulepreload" href="a/c-ORUH2ORH.js">
+<link rel="modulepreload" href="a/c-H4FG6G65.js">
+<link rel="modulepreload" href="a/c-LM6WPUJF.js">
+<link rel="modulepreload" href="a/c-VXHMTB6H.js">
+<link rel="modulepreload" href="a/c-55WVQX43.js">
+<link rel="modulepreload" href="a/c-G4BSDCRG.js">
+<link rel="modulepreload" href="a/c-FO6YHNHF.js">
+<link rel="modulepreload" href="a/c-POG2SVF2.js">
+<link rel="modulepreload" href="a/c-QIC2ZWBO.js">
+<link rel="modulepreload" href="a/c-A3JDTZ4N.js">
+<link rel="modulepreload" href="a/c-O7Z3SG2Q.js">
+<script type="module" src="a/viewer-QG34QLBI.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import"./c-O7Z3SG2Q.js";var e=()=>{},n="",o={send:e,likes:async()=>null,like:async()=>null},t=()=>({});var r=async()=>!1;export{n as VERSION,t as engineOf,o as events,e as reportFail,e as reportImproved,e as reportResult,r as sendFeedback};

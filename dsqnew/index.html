@@ -1,182 +1,66 @@
 <!doctype html>
-<html lang="zh-CN" class="boot">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>戴森球计划量产量化计算器（简易版）</title>
+<title>戴森球计划量产量化计算器</title>
 <meta name="description" content="《戴森球计划》量产计算器：选目标物品和每分钟产量，算出每种设备要几台、要多少原料。">
+<script>(function(){var a="dsq-ver",e=null;try{e=new URLSearchParams(location.search).get("ver"),(e==="new"||e==="old")&&localStorage.setItem(a,e),localStorage.getItem(a)==="old"&&location.replace("../")}catch(t){}})();</script>
+<script>(function(){var a=matchMedia("(prefers-color-scheme: dark)"),t=function(){var e=null;try{e=localStorage.getItem("dsq-theme")}catch(n){}document.documentElement.setAttribute("data-theme",e==="light"||e==="dark"?e:a.matches?"dark":"light"),dispatchEvent(new Event("themechange"))};window.dsphcTheme=function(e){try{localStorage.setItem("dsq-theme",e)}catch(n){}t()},addEventListener("storage",function(e){e.key==="dsq-theme"&&t()}),a.addEventListener("change",t),t()})();</script>
+<script>(function(){var t=new Date;(t.getMonth()===11||t.getMonth()===0&&t.getDate()===1||/[?&]xmas\b/.test(location.search))&&document.documentElement.setAttribute("data-xmas","on")})();</script>
+<link rel="expect" href="#nx-tabs" blocking="render">
+<script>(function(){var r=document.documentElement,n=null,a=function(){r.classList.remove("vt-nav"),n&&n.remove(),n=null;for(var t=document.querySelectorAll(".nx-tab.going"),e=0;e<t.length;e++)t[e].classList.remove("going")},i=function(t){var e=t.viewTransition;if(e){e.ready.catch(function(){}),a();var s=document.querySelector("#nx-tabs .nx-tab.on");s&&(r.classList.add("vt-nav"),n=document.createElement("i"),n.className="nx-ink",n.setAttribute("aria-hidden","true"),s.appendChild(n),e.finished.then(a,a))}};addEventListener("pageswap",i),addEventListener("pagereveal",i),addEventListener("pageshow",function(t){t.persisted&&a()}),document.addEventListener("click",function(t){var e=t.target.closest&&t.target.closest("#nx-tabs .nx-tab[href]");!e||e.target||t.defaultPrevented||e.classList.contains("on")||t.button!==0||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(e.classList.add("going"),setTimeout(function(){e.classList.remove("going")},15e3))})})();</script>
+<link rel="stylesheet" href="a/ui-RXADIBAK.css">
+<link rel="stylesheet" href="a/calc-page-AWYSAPHK.css">
 <link rel="icon" href="../favicon.ico">
-<link rel="preload" href="calc-icons.avif" as="image" type="image/avif">
-<!-- 三个都是普通脚本（浏览器不让直接双击打开的网页用模块和 fetch），defer：一起下载、按顺序跑。
-     本站 Scripts/data.js 的后半是老页面的 jQuery 代码，只有一个 $(function…)，$ 先换成空函数就不跑 -->
-<script>window.$ = window.jQuery = function () {};</script>
-<script defer src="../Scripts/data.js"></script>
-<script defer src="calc-icons.js"></script>
-<script defer src="calc.js?v=tabs2"></script>
-<link rel="stylesheet" href="style.css?v=3">
-<script>
-/* 记住上次选的版本：上次点过「切换原版」，这次再直接进新版的地址就回原版去；
-   点「切换新版」时又会记住新版。链接带 ?ver=new / ?ver=old 可临时指定（也会记住）。 */
-(function () {
-  var KEY = 'dsq-ver';
-  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  window.dsqGo = function (ver, url) { set(ver); location.href = url; };
-  var q = '';
-  try { q = new URLSearchParams(location.search).get('ver') || ''; } catch (e) {}
-  if (q === 'new' || q === 'old') set(q);
-  if (get() === 'old') location.replace('../');
-})();
-</script>
-<script>
-/* 深浅色：与原版（站点根目录）共用 dsq-theme —— 在哪个版本里切了，另一个版本进来也是同一个深浅色。
-   样式都在 style.css 里，深色变量由 <html data-theme="dark"> 命中（见 style.css 里 html[data-theme="dark"] 那一段）。
-   web/index.template.html 里有一样的一份 */
-(function () {
-  var KEY = 'dsq-theme';      // 与原版（站点根目录）共用：进哪个版本都是同一个深浅色
-  var LEGACY = 'dsphc-theme'; // 本目录的蓝图生成器还认这个旧格式（带「当时系统深浅」），照旧写一份
-  var mq = matchMedia('(prefers-color-scheme: dark)');
-  var sys = function () { return mq.matches ? 'dark' : 'light'; };
-  var saved = function () {
-    var t = null;
-    try { t = localStorage.getItem(KEY); } catch (e) {}
-    if (t === 'dark' || t === 'light') return t;
-    try {
-      var o = JSON.parse(localStorage.getItem(LEGACY)); // 旧存档：当时系统深浅还对得上才算数
-      if (o && (o.t === 'dark' || o.t === 'light') && o.sys === sys()) return o.t;
-    } catch (e) {}
-    return null;
-  };
-  var apply = function (t) {
-    t = t === 'dark' || t === 'light' ? t : saved() || 'dark'; // 没选过就深色，和原版一致
-    document.documentElement.setAttribute('data-theme', t);
-    try {
-      localStorage.setItem(KEY, t);
-      localStorage.setItem(LEGACY, JSON.stringify({ t: t, sys: sys() }));
-    } catch (e) {}
-    dispatchEvent(new Event('themechange'));
-  };
-  window.dsphcTheme = function (t) { apply(t); };
-  addEventListener('storage', function (e) { if (e.key === KEY) apply(); });
-  apply();
-})();
-</script>
 </head>
-<body>
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a class="brand" href="./index.html" title="刷新本页">
-      <img class="logo" src="../favicon.ico" alt="logo" />
-      <h1>戴森球计划量产量化计算器</h1>
-      <span class="sub">DSP Production Calculator</span>
-    </a>
-    <div class="ver-notice"><span class="ver-notice-tag">重要提示</span>本站已更新域名，请更新您的收藏夹！新域名：<a href="https://dsq.svlik.com/" target="_blank" rel="noopener">dsq.svlik.com</a></div>
-    <div class="header-actions">
-      <button class="ver-switch" type="button" title="原版：更多选项与细节，和主站计算器一样；选过之后下次打开本站会直接进原版" onclick="dsqGo('old','../')">切换原版</button>
-      <button id="themeToggle" type="button" data-act="theme" title="切换深浅主题">🌙 深色模式</button>
-    </div>
-  </div>
-</header>
-
-              <!-- 广告开始 ->
-
-              <!- 广告结束 -->
-
-<!-- 页签行：自己一条，不跟 banner 粘在一起——左边 需求模式 / 供给模式 计算模式，右边像浏览器标签页一样的各个页面 -->
-<div class="tabs-bar" id="tabsBar">
-  <div class="toggle mode" id="mode" role="group" aria-label="需求模式 / 供给模式">
-    <button type="button" data-act="mode" data-m="demand" aria-pressed="false" title="需求模式：只算整条线要多少">需求模式</button>
-    <button type="button" data-act="mode" data-m="supply" aria-pressed="true" title="供给模式：每生成一张蓝图，它做的东西就标成已完成、从清单里扣掉，清单剩下的就是还要做的；点「已完成」旁边的 × 能撤回，别的页面做完了可以「归档」并进总页面">供给模式</button>
-  </div>
-  <div class="plans" id="plans" role="tablist" aria-label="各个页面"></div>
-  <button class="plan-add" type="button" data-act="tab-add" title="添加页面" aria-label="添加页面"><i class="ico i-plus" aria-hidden="true"></i></button>
+<body class="nx cl-page">
+<header class="nx-top"><div class="nx-top-in">
+<div class="nx-top-l"><a class="nx-brand bl" href="index.html"><img class="nx-logo" src="../favicon.ico" width="22" height="22" alt=""><i class="xm xm-logohat" aria-hidden="true"></i>戴森球计划量产量化计算器</a></div>
+<nav class="nx-tabs" id="nx-tabs" aria-label="工具"><a class="nx-tab on bl" href="index.html" aria-current="page">量产计算器</a><a class="nx-tab bl" href="generator.html">蓝图生成器</a><a class="nx-tab bl" href="viewer.html">蓝图预览器</a><a class="nx-tab bl" href="https://dspbp.com/seed/" target="_blank" rel="noopener" title="在 dspbp.com 打开">种子查找器</a><a class="nx-tab bl" href="https://dspbp.com/tips/" target="_blank" rel="noopener" title="在 dspbp.com 打开">游戏资料</a></nav>
+<div class="nx-top-r"><a class="nx-old" href="../" data-act="old" title="切换原版"><svg class="nx-gift" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="b" d="M2 8H14V15H2Z"/><path class="l" d="M1 5H15V8H1Z"/><path class="t" d="M7 5H9V15H7Z"/><path class="k" d="M8 4.500C7.500 2.200 6.200 1 4.800 1C3.300 1 2.900 2.500 3.900 3.500C4.800 4.300 6.400 4.500 8 4.500C9.600 4.500 11.200 4.300 12.100 3.500C13.100 2.500 12.700 1 11.200 1C9.800 1 8.500 2.200 8 4.500Z"/></svg><span class="bl">切换原版</span></a><a href="https://github.com/122474363/DSQ" target="_blank" rel="noopener"><span class="bl">源代码</span></a><button type="button" data-act="share"><span class="bl">分享</span></button><button class="nx-more" type="button" data-act="top-more" aria-haspopup="menu"><span class="bl">更多</span></button></div>
+</div></header>
+<main class="nx-shell cl-shell">
+<aside class="nx-side nx-left cl-left">
+<div class="cl-lscroll"><div class="cl-slot" data-slot="goal"><div class="head"><span>目标产物</span></div></div><div class="cl-slot" data-slot="ext"></div></div>
+<div class="cl-hot" data-slot="hot"><button type="button" class="hot tw" disabled><b>生成一塔一物蓝图</b><small>正在准备计算器…</small></button><button type="button" class="hot" disabled><b>生成蓝图</b><small>正在准备计算器…</small></button></div>
+</aside>
+<section class="nx-mid cl-mid"><div class="cl-wide">
+<div class="st" data-slot="strip" role="toolbar" aria-label="科技"></div>
+<div class="stats" data-slot="stats" role="tablist" aria-label="读数"><button type="button" class="stat" role="tab" data-tab="units" data-key="units"><small>设备<svg class="cl-chev" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M.5.5 4 4 7.5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></small><span class="v"><span class="n" data-n>—</span></span></button><button type="button" class="stat" role="tab" data-tab="power" data-key="power"><small>用电约<svg class="cl-chev" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M.5.5 4 4 7.5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></small><span class="v"><span class="n" data-n>—</span></span></button><button type="button" class="stat" role="tab" data-tab="raw" data-key="raw"><small>原料 · 每分钟运进来<svg class="cl-chev" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M.5.5 4 4 7.5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></small><span class="v"><span class="n" data-n>—</span></span></button><button type="button" class="stat" role="tab" data-tab="spray" data-key="spray"><small>增产剂 · 每分钟用<svg class="cl-chev" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true"><path d="M.5.5 4 4 7.5.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></small><span class="v"><span class="n" data-n>—</span></span></button></div>
+<div class="cl-scr">
+<div class="pan" id="cl-pan" role="tabpanel" data-slot="pan"></div>
+<div class="tbl" data-slot="table"><p class="one" role="status">正在准备计算器…</p></div>
+<div class="endline"></div>
+<div class="cl-about"><footer class="about">
+<p>本站已更新域名，请更新您的收藏夹！新域名：<a href="https://dsq.svlik.com/" target="_blank" rel="noopener">dsq.svlik.com</a></p>
+<p><a href="https://github.com/122474363/DSQ" target="_blank" rel="noopener">源代码</a> · 此新版由 <a href="https://github.com/zoujack018/dsp-handcraft" target="_blank" rel="noopener">dsp-handcraft</a> 创建 · <a href="https://v6.51.la/land/JhZJOw4SXkYdrNrB" target="_blank" rel="noopener">网站统计</a></p>
+<p>戴森球计划QQ群：<a href="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=UzzPv3ic7Fk9EDCyHo_4gkWQLR3WEA9Y&amp;authKey=ysjOY0JQOSpT2ZCLkttSzI73sXyzu%2FXEqJXMmY2O645LpO6GOD5lRBrjdalqpO5k&amp;noverify=0&amp;group_code=53309723" target="_blank" rel="noopener">53309723</a></p>
+<!-- 站长的访问统计（原来就在这一页）；async：它慢的时候不挡页面 -->
+<script async charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" onload='LA.init({ id: "JhZJOw4SXkYdrNrB", ck: "JhZJOw4SXkYdrNrB", autoTrack: true })'></script>
+</footer>
 </div>
-<script>
-/* 页头、页签行的高度随字号 / 缩放变化，量一次写进 --header-h / --tabs-h / --strip-h（吸顶都靠它） */
-(function () {
-  var h = document.getElementById('siteHeader');
-  var t = document.getElementById('tabsBar');
-  if (!h || !t) return;
-  var apply = function () {
-    var a = h.offsetHeight, b = t.offsetHeight, root = document.documentElement.style;
-    root.setProperty('--header-h', a + 'px');
-    root.setProperty('--tabs-h', b + 'px');
-    root.setProperty('--strip-h', (a + b) + 'px');
-  };
-  apply();
-  if (window.ResizeObserver) {
-    var ro = new ResizeObserver(apply);
-    ro.observe(h);
-    ro.observe(t);
-  }
-  addEventListener('resize', apply);
-})();
-</script>
-<div class="app">
-  <aside class="side" aria-label="目标和设置">
-    <div class="group">
-      <span class="group-label">目标产物</span>
-      <ul class="goals" id="goals"></ul>
-      <button class="add" type="button" data-act="add-goal"><i class="ico i-plus"></i>添加目标</button>
-    </div>
-    <div class="group" id="rare-box" hidden>
-      <span class="group-label">珍奇矿</span>
-      <ul class="chips" id="rare"></ul>
-    </div>
-    <div class="group">
-      <span class="group-label">外部供应</span>
-      <ul class="chips" id="ext"></ul>
-      <p class="hint">点清单每行右边的「外部」，那样东西就改从别处运来</p>
-    </div>
-    <div class="actions">
-      <button class="go" type="button" data-act="blueprint" aria-disabled="true" aria-describedby="pick-hint">生成蓝图</button>
-      <div class="go-row" id="beltless-help">
-        <button class="go-2" type="button" data-act="beltless" aria-disabled="true" aria-describedby="pick-hint">生成无带蓝图</button>
-        <button class="help-btn" type="button" data-act="help" aria-label="无带流是什么" aria-describedby="beltless-tip" aria-expanded="false">?</button>
-        <span class="tip" id="beltless-tip" role="tooltip"><b>无带流是什么</b>设备挤在一起，之间不铺传送带。旁边留一片传送带区，很多条传送带并排放着，分拣器直接从设备连到区里的带子上取货、放货，所以占地很小。<span><b>怎么用：</b>蓝图贴下去建好一遍后，整片拆掉、原地重建一次，分拣器才会全部连上。</span></span>
-      </div>
-      <p class="hint pick-hint" id="pick-hint" aria-live="polite"></p>
-    </div>
-    <p class="forecast" id="forecast"></p>
-    <footer class="links">
-	  <a href="https://github.com/122474363/DSQ" target="_blank">源代码</a>
-      <span>此新版由<a href="https://github.com/zoujack018/dsp-handcraft" target="_blank" rel="noopener"> dsp-handcraft </a>创建</span>
-	  <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-        <script>
-          LA.init({ id: "JhZJOw4SXkYdrNrB", ck: "JhZJOw4SXkYdrNrB", autoTrack: true })
-        </script><a href="https://v6.51.la/land/JhZJOw4SXkYdrNrB" target="_blank">网站统计</a>
-      <span>戴森球计划QQ群：<a href="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=UzzPv3ic7Fk9EDCyHo_4gkWQLR3WEA9Y&amp;authKey=ysjOY0JQOSpT2ZCLkttSzI73sXyzu%2FXEqJXMmY2O645LpO6GOD5lRBrjdalqpO5k&amp;noverify=0&amp;group_code=53309723" target="_blank">53309723</a></span>
-    </footer>
-  </aside>
-  <main class="main">
-    <nav class="toolbar" id="toolbar" aria-label="设备型号和增产剂"></nav>
-    <header class="sheet-head">
-      <h2 id="sheet-title">生产清单</h2>
-      <div class="sheet-done" id="sheet-done" hidden><span class="done-mark"><i class="ico i-check" aria-hidden="true"></i>已完成</span><button class="archive-btn" type="button" data-act="archive" title="这一页的目标并进总页面">归档</button></div>
-    </header>
-    <section class="panel summary" id="summary" aria-labelledby="sheet-title" hidden>
-      <div class="stats" id="stats" role="tablist" aria-label="合计"></div>
-      <div class="tile-panel" id="tile-panel" role="tabpanel"></div>
-    </section>
-    <div class="sheet" id="body"><p class="loading">正在载入配方…</p></div>
-  </main>
 </div>
-
-<dialog id="picker" aria-labelledby="picker-title">
-  <div class="dlg">
-    <div class="dlg-head">
-      <h2 id="picker-title">选择目标产物</h2>
-      <div class="toggle" id="tabs" role="group" aria-label="分类">
-        <button type="button" data-tab="1" aria-pressed="true">物品</button>
-        <button type="button" data-tab="2" aria-pressed="false">建筑</button>
-      </div>
-      <label class="find-wrap"><i class="ico i-search"></i><input class="find" id="find" type="search" placeholder="搜索物品" autocomplete="off" aria-label="搜索物品"></label>
-      <button class="close" type="button" data-act="close-picker" aria-label="关闭"><i class="ico i-x"></i></button>
-    </div>
-    <div class="slots" id="slots"></div>
-  </div>
-</dialog>
-<div class="menu" id="menu" role="menu" hidden></div>
+</div></section>
+</main>
+<dialog id="ext-dialog" aria-labelledby="ext-title"><div class="dlg">
+<div class="dlg-head"><h2 id="ext-title">外部供应</h2><button class="close" type="button" data-act="extclose" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<p>点中间产物设为外部供应（不在这条产线里做，由外部供给），再点一下取消。上面是原料、下面是用它的产物，最终产物在最下面；画布可以按住拖动。</p></div>
+<div class="ext-body"><div class="tiers" id="tiers"></div><div class="recipes" id="ext-recipes" hidden></div></div>
+<div class="dlg-foot"><span class="grow" id="ext-foot"></span><button class="go" type="button" data-act="extclose">完成</button></div>
+</div></dialog>
+<p class="cl-toast" role="status"></p>
+<link rel="modulepreload" href="a/c-O7Z3SG2Q.js">
+<link rel="modulepreload" href="a/c-KFJFESRV.js">
+<link rel="modulepreload" href="a/c-JJENMWS3.js">
+<link rel="modulepreload" href="a/c-QBTCE66K.js">
+<link rel="modulepreload" href="a/c-NP7XCAS6.js">
+<link rel="modulepreload" href="a/c-H4FG6G65.js">
+<link rel="modulepreload" href="a/c-LM6WPUJF.js">
+<link rel="modulepreload" href="a/c-55WVQX43.js">
+<link rel="modulepreload" href="a/c-G4BSDCRG.js">
+<link rel="modulepreload" href="a/c-FO6YHNHF.js">
+<link rel="modulepreload" href="a/c-A3JDTZ4N.js">
+<script type="module" src="a/calc-T5YQ3CPF.js"></script>
 </body>
 </html>
