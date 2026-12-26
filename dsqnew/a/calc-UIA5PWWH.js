@@ -1,2 +1,0 @@
-import"./c-O7Z3SG2Q.js";fetch("../Scripts/data.js",{cache:"no-cache"}).then(t=>{if(!t.ok)throw new Error(`HTTP ${t.status}`);return t.text()}).then(t=>{let e=()=>{},o={getItem:()=>null,setItem:e,removeItem:e},r=new Function("$","jQuery","window","localStorage","document",`${t}
-;return { data, GAME_ITEM_IDS };`)(e,e,{localStorage:o},o,{});if(!Array.isArray(r.data))throw new Error("data.js 里没有配方");return globalThis.NX_DATA=r,import("./c-MVJUTO7A.js")}).catch(t=>{console.error(t);let e=document.querySelector('[data-slot="table"] .one');e&&(e.textContent="计算器没打开，请刷新再试")});

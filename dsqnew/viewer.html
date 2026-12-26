@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蓝图预览器</title>
-<script>(function(){var a=matchMedia("(prefers-color-scheme: dark)"),t=function(){var e=null;try{e=localStorage.getItem("dsq-theme")}catch(n){}document.documentElement.setAttribute("data-theme",e==="light"||e==="dark"?e:a.matches?"dark":"light"),dispatchEvent(new Event("themechange"))};addEventListener("storage",function(e){e.key==="dsq-theme"&&t()}),a.addEventListener("change",t),t()})();</script>
+<script>(function(){var a=matchMedia("(prefers-color-scheme: dark)"),t=function(){var e=null;try{e=localStorage.getItem("dsq-theme")}catch(n){}document.documentElement.setAttribute("data-theme",e==="light"||e==="dark"?e:a.matches?"dark":"light"),dispatchEvent(new Event("themechange"))};window.dsphcTheme=function(e){try{localStorage.setItem("dsq-theme",e)}catch(n){}t()},addEventListener("storage",function(e){e.key==="dsq-theme"&&t()}),a.addEventListener("change",t),t()})();</script>
+<script>(function(){var t=new Date;(t.getMonth()===11||t.getMonth()===0&&t.getDate()===1||/[?&]xmas\b/.test(location.search))&&document.documentElement.setAttribute("data-xmas","on")})();</script>
 <link rel="expect" href="#nx-tabs" blocking="render">
 <script>(function(){var r=document.documentElement,n=null,a=function(){r.classList.remove("vt-nav"),n&&n.remove(),n=null;for(var t=document.querySelectorAll(".nx-tab.going"),e=0;e<t.length;e++)t[e].classList.remove("going")},i=function(t){var e=t.viewTransition;if(e){e.ready.catch(function(){}),a();var s=document.querySelector("#nx-tabs .nx-tab.on");s&&(r.classList.add("vt-nav"),n=document.createElement("i"),n.className="nx-ink",n.setAttribute("aria-hidden","true"),s.appendChild(n),e.finished.then(a,a))}};addEventListener("pageswap",i),addEventListener("pagereveal",i),addEventListener("pageshow",function(t){t.persisted&&a()}),document.addEventListener("click",function(t){var e=t.target.closest&&t.target.closest("#nx-tabs .nx-tab[href]");!e||e.target||t.defaultPrevented||e.classList.contains("on")||t.button!==0||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey||(e.classList.add("going"),setTimeout(function(){e.classList.remove("going")},15e3))})})();</script>
-<link rel="stylesheet" href="a/ui-HVQWISEJ.css">
-<link rel="stylesheet" href="a/viewer-page-46TUP62R.css">
+<link rel="stylesheet" href="a/ui-RXADIBAK.css">
+<link rel="stylesheet" href="a/viewer-page-YVCVS6LP.css">
 <link rel="icon" href="../favicon.ico">
 </head>
 <body class="nx nx-long nx-blueprint vw-empty">
 <header class="nx-top"><div class="nx-top-in">
-<div class="nx-top-l"><a class="nx-brand bl" href="index.html"><img class="nx-logo" src="../favicon.ico" width="22" height="22" alt="">戴森球计划量产量化计算器</a></div>
+<div class="nx-top-l"><a class="nx-brand bl" href="index.html"><img class="nx-logo" src="../favicon.ico" width="22" height="22" alt=""><i class="xm xm-logohat" aria-hidden="true"></i>戴森球计划量产量化计算器</a></div>
 <nav class="nx-tabs" id="nx-tabs" aria-label="工具"><a class="nx-tab bl" href="index.html">量产计算器</a><a class="nx-tab bl" href="generator.html">蓝图生成器</a><a class="nx-tab on bl" href="viewer.html" aria-current="page">蓝图预览器</a><a class="nx-tab bl" href="https://dspbp.com/seed/" target="_blank" rel="noopener" title="在 dspbp.com 打开">种子查找器</a><a class="nx-tab bl" href="https://dspbp.com/tips/" target="_blank" rel="noopener" title="在 dspbp.com 打开">游戏资料</a></nav>
-<div class="nx-top-r"><a class="nx-old" href="../" data-act="old"><span class="nx-old-t bl">切换原版</span></a><a href="https://github.com/122474363/DSQ" target="_blank" rel="noopener"><span class="bl">源代码</span></a><button type="button" data-act="share"><span class="bl">分享</span></button><button class="nx-more" type="button" data-act="top-more" aria-haspopup="menu"><span class="bl">更多</span></button></div>
+<div class="nx-top-r"><a class="nx-old" href="../" data-act="old" title="切换原版"><svg class="nx-gift" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="b" d="M2 8H14V15H2Z"/><path class="l" d="M1 5H15V8H1Z"/><path class="t" d="M7 5H9V15H7Z"/><path class="k" d="M8 4.500C7.500 2.200 6.200 1 4.800 1C3.300 1 2.900 2.500 3.900 3.500C4.800 4.300 6.400 4.500 8 4.500C9.600 4.500 11.200 4.300 12.100 3.500C13.100 2.500 12.700 1 11.200 1C9.800 1 8.500 2.200 8 4.500Z"/></svg><span class="bl">切换原版</span></a><a href="https://github.com/122474363/DSQ" target="_blank" rel="noopener"><span class="bl">源代码</span></a><button type="button" data-act="share"><span class="bl">分享</span></button><button class="nx-more" type="button" data-act="top-more" aria-haspopup="menu"><span class="bl">更多</span></button></div>
 </div></header>
 <main class="nx-shell">
 <aside class="nx-side nx-left">
@@ -67,20 +68,19 @@
 </aside>
 </main>
 
-<link rel="modulepreload" href="a/c-I57IXRRQ.js">
-<link rel="modulepreload" href="a/c-DUXNF656.js">
-<link rel="modulepreload" href="a/c-UIXCC3UO.js">
-<link rel="modulepreload" href="a/c-EU5WCN7M.js">
-<link rel="modulepreload" href="a/c-4CMV4PHJ.js">
-<link rel="modulepreload" href="a/c-BLV2LCT3.js">
-<link rel="modulepreload" href="a/c-7XR2FMY5.js">
-<link rel="modulepreload" href="a/c-4RHMKQVX.js">
+<link rel="modulepreload" href="a/c-NP7XCAS6.js">
+<link rel="modulepreload" href="a/c-JT7PBRR3.js">
+<link rel="modulepreload" href="a/c-ORUH2ORH.js">
+<link rel="modulepreload" href="a/c-H4FG6G65.js">
+<link rel="modulepreload" href="a/c-LM6WPUJF.js">
+<link rel="modulepreload" href="a/c-VXHMTB6H.js">
+<link rel="modulepreload" href="a/c-55WVQX43.js">
+<link rel="modulepreload" href="a/c-G4BSDCRG.js">
 <link rel="modulepreload" href="a/c-FO6YHNHF.js">
-<link rel="modulepreload" href="a/c-3I3MXBQQ.js">
-<link rel="modulepreload" href="a/c-LD3KH7OZ.js">
+<link rel="modulepreload" href="a/c-POG2SVF2.js">
 <link rel="modulepreload" href="a/c-QIC2ZWBO.js">
-<link rel="modulepreload" href="a/c-SRI73MEA.js">
+<link rel="modulepreload" href="a/c-A3JDTZ4N.js">
 <link rel="modulepreload" href="a/c-O7Z3SG2Q.js">
-<script type="module" src="a/viewer-NDHATMYT.js"></script>
+<script type="module" src="a/viewer-QG34QLBI.js"></script>
 </body>
 </html>
