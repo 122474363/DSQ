@@ -1,0 +1,1 @@
+import"./c-O7Z3SG2Q.js";async function i(a,r){if(navigator.share&&matchMedia("(pointer: coarse)").matches)try{return await navigator.share({url:a,title:r}),"shared"}catch(t){if(t?.name==="AbortError")return"cancel"}try{return await navigator.clipboard.writeText(a),"copied"}catch{return"failed"}}export{i as shareLink};
